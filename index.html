@@ -1,14 +1,14 @@
 <!-- Unit 11 Project
 Requirements
-[  ] $() Select by Element, ID AND Class 
-[  ] Use Three Different jQuery Methods 
-[  ] Add Five CSS Declarations
-[  ] Include Three Images
+[ yes ] $() Select by Element, ID AND Class 
+[ yes ] Use Three Different jQuery Methods 
+[ yes ] Add Five CSS Declarations
+[ yes ] Include Three Images
 
 Select ONE Additional 
 [ no ] Feature 1 - Use .hide() & .show() method
 [ no ] Feature 2 - Use .addClass() method
-[ no ] Feature 3 - Use .slideDown() method
+[ yes ] Feature 3 - Use .slideDown() method
 [ no ] Feature 4 - Use .mouseover() method
 [ no ] Feature 5 - Use .fadeIn() method
 -->
@@ -19,47 +19,91 @@ Select ONE Additional
     <meta charset="utf-8" />
     <title>Unit 11 Project</title>
     <link href="style.css" rel="stylesheet" type="text/css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amarante&family=Faculty+Glyphic&family=Macondo+Swash+Caps&display=swap" rel="stylesheet">
+
+
   </head>
   <body>
-    <button id="mem1-button">Memory #1</button>
-    <button id="mem2-button">Memory #2</button>
-    <button id="mem3-button">Memory #3</button>
-    <h1>My Top 3 Memories of <span>This Year</span></h1>
-    <ol>
-      <li>
-        <h3 id="mem1">Memory #1</h3>
-        <p>More about this memory.</p>
-      </li>
 
-      <li>
-        <h3 id="mem2">Memory #2</h3>
-        <p>More about this memory.</p>
-      </li>
+    <h1>My Top 3 Memories of This Year</h1>
 
-      <li>
-        <h3 id="mem3">Memory #3</h3>
-        <p>More about this memory</p>
-      </li>
-    </ol>
+    
+    <div class="container">
+    <div id="mem1flip" class="memhead">Boston Day Trip</div>
+
+    <div id="mem2flip" class="memhead">Halloween</div>
+
+    <div id="mem3flip" class="memhead" >Bowling</div>
+    
+    </div>
+    <div class="container">
+    <div id="mem1panel" class="memtitle">
+      <div class="memhead">In March, five of my friends and I took a bus to Boston for a day. We walked around the city, visiting places like the Boston Museum of Fine Arts, the Boston Public Library, Faneuil Hall marketplace (where we got food), and the many statues and buildings. We nearly missed our bus back to NYC and had to sprint to catch it.
+    </div>
+      <div class="imageDiv">
+        <img src="bostontrip3.jpg" id="bostontrip3" class="images">
+        <img src="bostontrip1.jpg" id="bostontrip1" class="images">
+        <img src="bostontrip2.jpg" id="bostontrip2" class="images">
+      </div>
+
+    </div>
+
+    <div id="mem2panel" class="memtitle" >
+      <div class="memhead">Me and some of my friends spent last Halloween together and it was really fun walking around seeing people in costumes and eating candy. We also went into a haunted house and it was so scary I genuinely thought I was gonna die. 
+      </div>
+      <div class="imageDiv">
+        <img src="halloween1.JPG" id="halloween1" class="images">
+        <img src="halloween2.JPG" id="halloween2" class="images">
+        <img src="halloween3.JPG" id="halloween3" class="images">
+      </div>
+    </div>
+
+    <div id="mem3panel" class="memtitle"> <div class="memhead">In April me and two of my friends spent the day getting food in Flushing and then going bowling. I sucked and lost every round but it was still super fun.
+    </div>
+      <div class="imageDiv">
+        <img src="bowling1.JPG" id="bowling1" class="bowlingImg">
+        <img src="bowling3.JPG" id="bowling3"  class="bowlingImg">
+      </div>
+    </div>
+    </div>
+
 
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
     <script>
 
-      // ======================== Button #1
-      $("#mem1-button").click(function () {
-        $("#mem1").css("color", "purple");
+      
+
+      $(document).ready(function(){
+        $("#mem1flip").click(function(){
+        $("#mem1panel").slideDown("slow");
+        });
       });
 
-      // ======================== Button #2
-      $("#mem2-button").click(function () {
-        $("#mem2").css("color", "blue");
+      $(document).ready(function(){
+        $("#mem2flip").click(function(){
+        $("#mem2panel").slideDown("slow");
+        });
       });
 
-      // ======================== Button #3
-      $("#mem3-button").click(function () {
-        $("#mem3").css("color", "green");
-        $("#mem3").text("Coding Parties! 🎉");
+      $(document).ready(function(){
+        $("#mem3flip").click(function(){
+        $("#mem3panel").slideDown("slow");
+        });
       });
+
+      $("h1").css("text-align", "center");
+      $("h1").css("color", "#389981");
+
+      $("#mem1flip").css("margin-top", "50px");
+      $("#mem2flip").css("margin-top", "50px");
+      $("#mem3flip").css("margin-top", "50px");
+
+      $(".memtitle").css("background", "linear-gradient(#ffcec5, #ffabab)")
+
+
+
 
 
     </script>
